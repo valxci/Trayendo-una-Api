@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ghibli Cute Catalog</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.4.24/dist/full.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-base-200 min-h-screen">
+    <div
+      id="home"
+      class="flex justify-center items-center h-screen bg-cover bg-center bg-no-repeat"
+      style="background-image: url(&quot;img/fondo.jpeg&quot;)"
+    >
+      <div class="absolute inset-0 bg-black/40"></div>
+
+      <div
+        class="card w-96 bg-base-100 shadow-xl text-center p-6 relative z-10"
+      >
+        <h1 class="text-3xl font-bold mb-6">
+          🌸 Welcome to Studio Ghibli Catalog 🌸
+        </h1>
+
+        <button
+          id="getCatalogBtn"
+          class="bg-pink-500 hover:bg-pink-600 text-white font-semibold px-6 py-3 rounded-xl transition duration-300 shadow-lg"
+        >
+          View Catalog
+        </button>
+      </div>
+    </div>
+
+    <div class="p-8 hidden" id="catalogPage">
+      <h2 class="text-2xl font-bold mb-8 text-center">
+        🌟 Ghibli Film Catalog 🌟
+      </h2>
+
+      <div class="flex justify-center mb-6">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search a movie..."
+          class="input input-bordered w-full max-w-md"
+        />
+      </div>
+
+      <!-- spinner -->
+      <div
+        id="loadingSpinner"
+        class="hidden fixed inset-0 flex items-center justify-center bg-base-200 z-50"
+      >
+        <div class="flex flex-col items-center">
+          <div
+            class="w-14 h-14 border-4 border-pink-400 border-t-transparent rounded-full animate-spin"
+          ></div>
+          <p class="mt-4 text-lg font-semibold">Loading Ghibli Movies...</p>
+        </div>
+      </div>
+
+      <div
+        id="catalogCards"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      ></div>
+    </div>
+
+    <script src="Services/Api.js"></script>
+    <script src="Services/search.js"></script>
+  </body>
+</html>
